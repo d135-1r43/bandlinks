@@ -125,7 +125,7 @@ docker run -p 3000:3000 -e BAND_ID=your-id bandlinks
 
 1. Builds Docker image on push to `main`
 2. Pushes to GitHub Container Registry (`ghcr.io`)
-3. Triggers Portainer webhook for deployment
+3. Calls the Coolify deploy API (secrets `COOLIFY_WEBHOOK_URL`, `COOLIFY_TOKEN`), which updates the link pages of both bands
 
 ## Important Notes
 

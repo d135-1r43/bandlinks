@@ -30,9 +30,12 @@ jobs:
           push: true
           tags: ghcr.io/d135-1r43/bandlinks:latest
 
-      - name: Call a webhook for Portainer
-        uses: distributhor/workflow-webhook@v3
+      # Coolify pulls the new image and restarts the site. 200 = deployment accepted.
+      - name: Trigger Coolify deployment
         if: github.ref == 'refs/heads/main'
         env:
-          webhook_type: 'json'
-          webhook_url: ${{ secrets.PORTAINER_WEBHOOK_URL }}
+          WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
+          TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          curl --fail-with-body -sS -X POST --max-time 60 --retry 3 --retry-delay 15 \
+            -H "Authorization: Bearer ${TOKEN}" "$WEBHOOK_URL"
