@@ -8,9 +8,5 @@ export const variables = defineEnvVars({
 	PUBLIC_DIRECTUS_URL: {
 		public: true,
 		schema: (value) => value || 'https://directus.herhoffer.net'
-	},
-	PUBLIC_PLAUSIBLE_URL: {
-		public: true,
-		schema: (value) => value || 'https://plausible.herhoffer.net'
 	}
 });

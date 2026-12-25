@@ -16,7 +16,6 @@ A modern, fast, and accessible "link in bio" aggregator built with **Svelte 5** 
 - **⚡ Performance Optimized** - Image preloading, optimized loading strategies
 - **🔒 Type Safe** - Full TypeScript support with comprehensive type definitions
 - **🎯 SEO Ready** - Meta tags, Open Graph, and proper structured data
-- **📊 Analytics Ready** - Built-in Plausible Analytics integration
 - **🐳 Docker Ready** - Containerized deployment with GitHub Actions CI/CD
 
 ## 🏗️ Tech Stack
@@ -87,11 +86,10 @@ pnpm run format       # Format code with Prettier
 
 ### Environment Variables
 
-| Variable               | Description                                   | Required                           | Default                           |
-| ---------------------- | --------------------------------------------- | ---------------------------------- | --------------------------------- |
-| `BAND_ID`              | Your Directus item ID for the link aggregator | ✅ Yes                             | –                                 |
-| `PUBLIC_DIRECTUS_URL`  | URL of your Directus instance                 | ⚠️ Yes, unless you use the default | `https://directus.herhoffer.net`  |
-| `PUBLIC_PLAUSIBLE_URL` | URL of your Plausible Analytics instance      | No                                 | `https://plausible.herhoffer.net` |
+| Variable              | Description                                   | Required                           | Default                          |
+| --------------------- | --------------------------------------------- | ---------------------------------- | -------------------------------- |
+| `BAND_ID`             | Your Directus item ID for the link aggregator | ✅ Yes                             | –                                |
+| `PUBLIC_DIRECTUS_URL` | URL of your Directus instance                 | ⚠️ Yes, unless you use the default | `https://directus.herhoffer.net` |
 
 See [`.env.example`](.env.example) for a template.
 
